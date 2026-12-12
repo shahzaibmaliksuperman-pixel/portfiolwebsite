@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Rizwan Ullah, Python Developer and CIT student at Bano Qabil.">
+  <title>Rizwan Ullah | Python Developer</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2e;
+      --text: #eef3ff;
+      --muted: #a8b3ca;
+      --accent: #64e6bd;
+      --accent2: #7aa7ff;
+      --line: rgba(255,255,255,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--text); background:
+      radial-gradient(circle at 85% 10%, rgba(122,167,255,.16), transparent 28rem),
+      radial-gradient(circle at 10% 35%, rgba(100,230,189,.10), transparent 25rem), var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(11,16,32,.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.5px; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 25px; color: var(--muted); font-size: .94rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .hero { min-height: 78vh; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 50px; padding: 80px 0; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1.02; letter-spacing: -3px; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 620px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 10px; font-weight: 750; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #07131a; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-3px); }
+    .profile-card { padding: 30px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.025)); border-radius: 24px; box-shadow: 0 25px 80px rgba(0,0,0,.25); }
+    .avatar { width: 120px; height: 120px; border-radius: 30px; display: grid; place-items: center; font-size: 3rem; font-weight: 900; color: #07131a; background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-bottom: 25px; }
+    .profile-card h2 { margin: 0 0 5px; font-size: 1.5rem; }
+    .profile-card p { color: var(--muted); margin: 0; }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--accent); font-size: .9rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    section { padding: 75px 0; }
+    .section-title { font-size: clamp(2rem, 4vw, 2.7rem); margin: 0 0 12px; letter-spacing: -1px; }
+    .section-lead { color: var(--muted); max-width: 650px; margin: 0 0 32px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: rgba(18,26,46,.8); border: 1px solid var(--line); border-radius: 17px; padding: 24px; }
+    .card .icon { font-size: 1.7rem; }
+    .card h3 { margin: 12px 0 7px; }
+    .card p { color: var(--muted); margin: 0; }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; align-items: start; }
+    .about-box { border-left: 3px solid var(--accent); padding: 8px 0 8px 22px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .tag { border: 1px solid rgba(100,230,189,.25); background: rgba(100,230,189,.07); color: #b8f8e4; padding: 7px 12px; border-radius: 999px; font-size: .88rem; }
+    .project-placeholder { min-height: 180px; display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.2); border-radius: 12px; color: var(--muted); text-align: center; padding: 20px; }
+    .contact { text-align: center; background: linear-gradient(135deg, rgba(100,230,189,.09), rgba(122,167,255,.08)); border: 1px solid var(--line); border-radius: 24px; padding: 45px 25px; }
+    .contact p { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero, .about { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding: 65px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .navlinks { gap: 13px; font-size: .82rem; }
+      h1 { letter-spacing: -2px; }
+    }
+    @media (max-width: 430px) { .navlinks a:nth-child(2) { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">Rizwan<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Python Developer · CIT Student</div>
+        <h1>Hi, I'm<br><span>Rizwan Ullah.</span></h1>
+        <p class="intro">I'm a Python developer and a student of the CIT Course at Bano Qabil. I'm learning, building my skills, and working toward creating useful software through code.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="avatar">RU</div>
+        <h2>Rizwan Ullah</h2>
+        <p>Python Developer</p>
+        <p>Student · CIT Course, Bano Qabil</p>
+        <div class="status"><span class="dot"></span> Learning and building</div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="container about">
+        <div>
+          <div class="eyebrow">A little about me</div>
+          <h2 class="section-title">Curious mind.<br>Code-driven goals.</h2>
+        </div>
+        <div>
+          <p class="about-box">My name is Rizwan Ullah. I am a Python developer and currently a student of the CIT Course at Bano Qabil. I enjoy learning technology and improving my programming knowledge step by step. My goal is to turn what I learn into practical projects and keep growing as a developer.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Programming</span><span class="tag">CIT Student</span><span class="tag">Continuous Learning</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="eyebrow">What I'm learning</div>
+        <h2 class="section-title">Skills & interests</h2>
+        <p class="section-lead">A snapshot of my current learning journey. I'll keep adding skills as I gain experience.</p>
+        <div class="grid">
+          <article class="card"><div class="icon">🐍</div><h3>Python Development</h3><p>Learning Python fundamentals, writing code, and solving programming problems.</p></article>
+          <article class="card"><div class="icon">🧠</div><h3>Problem Solving</h3><p>Practicing logical thinking, conditions, expressions, and functions.</p></article>
+          <article class="card"><div class="icon">💻</div><h3>Computer & IT</h3><p>Building a foundation in computer concepts through my CIT studies.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="eyebrow">My work</div>
+        <h2 class="section-title">Projects</h2>
+        <p class="section-lead">This section is ready for your Python projects. Add a short description and a link whenever a project is ready to share.</p>
+        <div class="grid">
+          <article class="card"><div class="project-placeholder">🐍<br><strong>Python Project</strong><br>Project details coming soon</div><h3>Python Practice Projects</h3><p>Small programs and exercises built while learning Python.</p></article>
+          <article class="card"><div class="project-placeholder">⚙️<br><strong>New project</strong><br>Add your project preview here</div><h3>Coming Soon</h3><p>A space for future applications and coding experiments.</p></article>
+          <article class="card"><div class="project-placeholder">✨<br><strong>Your next idea</strong><br>Keep building</div><h3>In Progress</h3><p>More work will be added as my development skills grow.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <div class="eyebrow">Let's connect</div>
+          <h2 class="section-title">Have a project or idea?</h2>
+          <p>I'd be happy to connect and learn about new opportunities.</p>
+          <!-- Replace the email below with your real email address. -->
+          <a class="btn primary" href="mailto:your-email@example.com">Email me</a>
+          <p style="font-size:.82rem;margin-bottom:0">Update this button with your own email address before publishing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Rizwan Ullah. Built with HTML & CSS.</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
